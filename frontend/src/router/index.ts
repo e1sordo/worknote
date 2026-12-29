@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import HomeView from '@/views/HomeView.vue';
 import CalendarView from '@/views/CalendarView.vue';
 import WeeklyOverView from '@/views/WeeklyOverView.vue';
 import AnalyticsView from '@/views/AnalyticsView.vue';
@@ -7,7 +8,14 @@ const routes = [
     {
         path: '/',
         name: 'home',
-        component: CalendarView
+        component: HomeView,
+        meta: { newHome: true }
+    },
+    {
+        path: '/legacy',
+        name: 'legacy-home',
+        component: CalendarView,
+        meta: { legacy: true }
     },
     {
         path: '/weekly',

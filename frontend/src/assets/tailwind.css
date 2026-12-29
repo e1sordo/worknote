@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --wn-canvas: 0.976 0.006 125;
+    --wn-surface: 0.994 0.003 125;
+    --wn-ink: 0.245 0.025 150;
+    --wn-muted-ink: 0.505 0.018 150;
+    --wn-line: 0.897 0.012 135;
+    --wn-soft: 0.944 0.01 135;
+    --wn-forest: 0.435 0.095 153;
+    --wn-on-forest: 0.985 0.006 125;
+    --wn-danger: 0.56 0.19 27;
+
+    --background: var(--wn-canvas);
+    --foreground: var(--wn-ink);
+    --card: var(--wn-surface);
+    --card-foreground: var(--wn-ink);
+    --primary: var(--wn-forest);
+    --primary-foreground: var(--wn-on-forest);
+    --secondary: var(--wn-soft);
+    --secondary-foreground: var(--wn-ink);
+    --muted: var(--wn-soft);
+    --muted-foreground: var(--wn-muted-ink);
+    --accent: 0.925 0.02 140;
+    --accent-foreground: var(--wn-ink);
+    --destructive: var(--wn-danger);
+    --destructive-foreground: var(--wn-on-forest);
+    --border: var(--wn-line);
+    --input: var(--wn-line);
+    --ring: var(--wn-forest);
+    --radius: 0.75rem;
+}
+
+[data-bs-theme='dark'] {
+    --wn-canvas: 0.19 0.012 145;
+    --wn-surface: 0.225 0.014 145;
+    --wn-ink: 0.94 0.008 125;
+    --wn-muted-ink: 0.71 0.015 135;
+    --wn-line: 0.34 0.017 145;
+    --wn-soft: 0.285 0.015 145;
+    --wn-forest: 0.73 0.105 151;
+    --wn-on-forest: 0.19 0.025 150;
+    --wn-danger: 0.68 0.16 25;
+    --accent: 0.32 0.022 145;
+}
+
+.new-home {
+    min-height: 100dvh;
+}
+
+.new-home,
+.new-home-portal {
+    font-family: 'Manrope Variable', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Bootstrap is loaded after Tailwind; keep its utility colors out of the new UI, including portals. */
+:is(.new-home, .new-home-portal) .bg-primary {
+    background-color: oklch(var(--primary)) !important;
+}
+
+:is(.new-home, .new-home-portal) .text-primary {
+    color: oklch(var(--primary)) !important;
+}
+
+:is(.new-home, .new-home-portal) .border-primary {
+    border-color: oklch(var(--primary)) !important;
+}
+
+:is(.new-home, .new-home-portal) .bg-secondary {
+    background-color: oklch(var(--secondary)) !important;
+}
+
+:is(.new-home, .new-home-portal) .border-secondary {
+    border-color: oklch(var(--secondary)) !important;
+}
+
+:is(.new-home, .new-home-portal) .text-secondary {
+    color: oklch(var(--secondary)) !important;
+}
+
+.new-home .home-nav {
+    order: 3;
+}
+
+@media (min-width: 1024px) {
+    .new-home .home-nav {
+        order: 0;
+    }
+}
+
+:is(.new-home, .new-home-portal) button,
+:is(.new-home, .new-home-portal) select,
+:is(.new-home, .new-home-portal) textarea,
+:is(.new-home, .new-home-portal) input {
+    font: inherit;
+}
+
+:is(.new-home, .new-home-portal) ::selection {
+    background: oklch(0.84 0.055 150);
+    color: oklch(0.24 0.025 150);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .new-home *,
+    .new-home *::before,
+    .new-home *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

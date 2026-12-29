@@ -28,7 +28,7 @@
                                 <span class="badge bg-primary" :class="{ 'mx-2': !suggestion.new }">
                                     {{ suggestion.code }}-{{ suggestion.id }}
                                 </span>
-                                <span v-if="suggestion.new" class="badge bg-success mx-2">New</span>
+                                <span v-if="suggestion.new" class="badge bg-success mx-2">{{ $t('worklog.form.newTask') }}</span>
                                 <span
                                     v-html="suggestion.title"
                                     :class="{ 'text-decoration-line-through': suggestion.closed }"
@@ -50,7 +50,16 @@
                     :placeholder="$t('worklog.form.summary.placeholder')"
                 />
 
-                <input type="time" id="time-input" v-model="timeValue" step="900" class="form-control" />
+                <input
+                    type="time"
+                    id="time-input"
+                    v-model="timeValue"
+                    step="900"
+                    class="form-control"
+                    :lang="locale"
+                    :aria-label="$t('worklog.form.time.label')"
+                    required
+                />
 
                 <input
                     type="text"
@@ -100,9 +109,9 @@
             }
         },
         setup(props: { date: string }, context: SetupContext) {
-            const { t } = useI18n();
+            const { t, locale } = useI18n();
             const textValue = ref('');
-            const timeValue = ref('');
+            const timeValue = ref('10:00');
             const spentValue = ref('');
             const autocompleteValue = ref('');
             const selectedValue = ref('');
@@ -227,7 +236,7 @@
                     code: codeWithId[0].toUpperCase(),
                     id: parseInt(codeWithId[1]),
                     title: jiraIssue.fields.summary,
-                    defaultValue: 'Разработка',
+                    defaultValue: t('taskTypes.DEVELOPMENT'),
                     type: 'DEVELOPMENT',
                     examples: '',
                     closed: false,
@@ -252,6 +261,10 @@
             };
 
             const submitCreate = () => {
+                if (!timeValue.value) {
+                    return;
+                }
+
                 try {
                     backendApi
                         .createWorklog(
@@ -264,7 +277,7 @@
                         .then(response => {
                             context.emit('createWorklog', response.data);
                             textValue.value = '';
-                            timeValue.value = '';
+                            timeValue.value = '10:00';
                             spentValue.value = '';
                             selectedValue.value = '';
                             autocompleteValue.value = '';
@@ -291,6 +304,7 @@
 
             return {
                 t,
+                locale,
                 taskTypeMeta,
                 textValue,
                 timeValue,

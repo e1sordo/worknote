@@ -107,10 +107,10 @@ export default {
     updateDaySummary(date: string, newText: string): Promise<AxiosResponse<void>> {
         return axiosApi.patch(`/calendar/day/${date}/summary`, { newText });
     },
-    updateWorkingMinutesCount(date: string, value: boolean): Promise<AxiosResponse<void>> {
+    updateWorkingMinutesCount(date: string, value: number): Promise<AxiosResponse<void>> {
         return axiosApi.patch(`/calendar/day/${date}/minutes/${value}`);
     },
-    updateDayNonWorkingStatus(date: string, value: boolean): Promise<AxiosResponse<void>> {
+    updateDayNonWorkingStatus(date: string, value: boolean): Promise<AxiosResponse<number>> {
         return axiosApi.patch(`/calendar/day/${date}/non-working`, { value });
     },
     updateDayVacation(date: string, value: boolean): Promise<AxiosResponse<void>> {
@@ -161,7 +161,7 @@ export default {
             taskLabel: task
         });
     },
-    updateWorklogSync(id: number, jiraWorklogId: number): Promise<AxiosResponse<void>> {
+    updateWorklogSync(id: number, jiraWorklogId: number): Promise<AxiosResponse<Worklog>> {
         return axiosApi.put(`/worklogs/${id}`, { jiraWorklogId });
     },
     deleteWorklog(id: number): Promise<AxiosResponse<void>> {
