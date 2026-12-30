@@ -8,5 +8,6 @@ public record WorklogDto(long id,
                          String summary,
                          TaskDto task,
                          Long jiraId,
-                         boolean synced) {
+                         boolean synced,
+                         boolean modifiedAfterSync) {
 }

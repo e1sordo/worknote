@@ -95,9 +95,9 @@ public class TasksServiceImpl implements TasksService {
 
         final List<SearchTaskResult> searchResults = new ArrayList<>();
 
-        final var pattern = Pattern.compile("\\(([^-]+)-([^)]+)\\)");
-        final var matcher = pattern.matcher(searchString);
-        if (matcher.find()) {
+        final var pattern = Pattern.compile("^\\(?([^-\\s]+)-(\\d+)\\)?(?:\\s.*)?$");
+        final var matcher = pattern.matcher(searchString.trim());
+        if (matcher.matches()) {
             findTaskByFullNumber(matcher).ifPresent(searchResults::add);
             return searchResults;
         }

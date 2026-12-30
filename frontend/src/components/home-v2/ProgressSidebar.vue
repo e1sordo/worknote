@@ -89,7 +89,7 @@ function capitalize(value: string) {
 </script>
 
 <template>
-    <aside :aria-label="t('home.progress.aria')" class="grid min-w-0 grid-cols-1 content-start gap-6">
+    <aside :aria-label="t('home.progress.aria')" class="grid min-w-0 grid-cols-1 content-start gap-6 md:grid-cols-2">
         <section class="rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -142,7 +142,7 @@ function capitalize(value: string) {
                     <span class="text-muted-foreground">{{ t('home.progress.weekTime') }}</span>
                     <span class="font-mono font-semibold">{{ duration(weekMinutes) }} / {{ duration(weekTarget) }}</span>
                 </div>
-                <UiProgress :value="weekTarget ? Math.min(100, (weekMinutes / weekTarget) * 100) : 0" :aria-label="t('home.progress.weekProgress')" />
+                <UiProgress class="h-3" :value="weekTarget ? Math.min(100, (weekMinutes / weekTarget) * 100) : 0" :aria-label="t('home.progress.weekProgress')" />
                 <p class="mb-0 mt-3 text-sm leading-relaxed text-muted-foreground">
                     {{ t('home.progress.aheadCount', weekAhead) }}<template v-if="weekMissed">, {{ t('home.progress.missedCount', weekMissed) }}</template>. {{ t('home.progress.futureNote') }}
                 </p>
@@ -186,17 +186,17 @@ function capitalize(value: string) {
                     <span class="text-muted-foreground">{{ t('home.progress.timeBalance') }}</span>
                     <span class="font-mono text-xs text-muted-foreground">{{ duration(monthStats.minutes) }}</span>
                 </div>
-                <div class="flex h-2.5 overflow-hidden rounded-full bg-secondary" :aria-label="t('home.progress.balanceAria')">
-                    <div class="bg-primary" :style="{ width: `${monthStats.projectShare}%` }" />
-                    <div class="bg-[#b9c6bb] dark:bg-[#5d6a60]" :style="{ width: `${100 - monthStats.projectShare}%` }" />
+                <div class="flex h-3 overflow-hidden rounded-md bg-secondary" :aria-label="t('home.progress.balanceAria')">
+                    <div class="bg-[#2f6f4c] dark:bg-[#72c895]" :style="{ width: `${monthStats.projectShare}%` }" />
+                    <div class="bg-[#b46a13] dark:bg-[#e0a24e]" :style="{ width: `${100 - monthStats.projectShare}%` }" />
                 </div>
                 <div class="mt-3 grid grid-cols-2 gap-3 text-xs">
                     <div>
-                        <span class="mb-1 flex items-center gap-1.5 text-muted-foreground"><span class="size-2 rounded-full bg-primary" />{{ t('home.progress.projectTasks') }}</span>
+                        <span class="mb-1 flex items-center gap-1.5 text-muted-foreground"><span class="size-2 rounded-full bg-[#2f6f4c] dark:bg-[#72c895]" />{{ t('home.progress.projectTasks') }}</span>
                         <span class="font-mono text-base font-semibold">{{ monthStats.projectShare }}%</span>
                     </div>
                     <div>
-                        <span class="mb-1 flex items-center gap-1.5 text-muted-foreground"><span class="size-2 rounded-full bg-[#b9c6bb] dark:bg-[#5d6a60]" />{{ t('home.progress.internalWork') }}</span>
+                        <span class="mb-1 flex items-center gap-1.5 text-muted-foreground"><span class="size-2 rounded-full bg-[#b46a13] dark:bg-[#e0a24e]" />{{ t('home.progress.internalWork') }}</span>
                         <span class="font-mono text-base font-semibold">{{ 100 - monthStats.projectShare }}%</span>
                     </div>
                 </div>

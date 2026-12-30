@@ -42,4 +42,16 @@ public class WorklogEntity {
 
     private Long jiraId;
     private boolean synced;
+    private boolean modifiedAfterSync;
+
+    public WorklogEntity(Long id,
+                         LocalDate date,
+                         LocalTime startTime,
+                         int durationInMinutes,
+                         String summary,
+                         JiraTaskEntity task,
+                         Long jiraId,
+                         boolean synced) {
+        this(id, date, startTime, durationInMinutes, summary, task, jiraId, synced, false);
+    }
 }

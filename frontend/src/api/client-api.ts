@@ -45,6 +45,9 @@ function getClient(): AxiosInstance {
 }
 
 export default {
+    getIssueUrl(issueKey: string): string {
+        return serverUrl ? `${serverUrl.replace(/\/$/, '')}/browse/${issueKey}` : '';
+    },
     getIssue(issueKey: string): Promise<AxiosResponse<IssueResponse>> {
         return getClient().get<IssueResponse>(`/rest/api/2/issue/${issueKey}?fields=summary`);
     },
@@ -54,5 +57,15 @@ export default {
             comment,
             started
         } as CreateWorklogRequest);
+    },
+    updateWorklog(issueKey: string, worklogId: number, durationInMinutes: number, comment: string, started: string): Promise<AxiosResponse<WorklogResponse>> {
+        return getClient().put<WorklogResponse>(`/rest/api/2/issue/${issueKey}/worklog/${worklogId}?notifyUsers=false`, {
+            timeSpentSeconds: durationInMinutes * 60,
+            comment,
+            started
+        } as CreateWorklogRequest);
+    },
+    deleteWorklog(issueKey: string, worklogId: number): Promise<AxiosResponse<void>> {
+        return getClient().delete<void>(`/rest/api/2/issue/${issueKey}/worklog/${worklogId}?notifyUsers=false`);
     }
 }

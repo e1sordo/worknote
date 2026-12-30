@@ -1,6 +1,7 @@
 package es.e1sordo.worknote.services.impl;
 
 import es.e1sordo.worknote.dto.CreateWorklogDto;
+import es.e1sordo.worknote.dto.UpdateWorklogDto;
 import es.e1sordo.worknote.dto.UpsertTaskDto;
 import es.e1sordo.worknote.models.JiraProjectEntity;
 import es.e1sordo.worknote.models.JiraTaskEntity;
@@ -46,10 +47,31 @@ public class WorklogsServiceImpl implements WorklogsService {
                 request.summary(),
                 task,
                 null,
+                false,
                 false
         ));
         log.info("Worklog successfully created!");
 
+        return storedWorklog;
+    }
+
+    @Override
+    public WorklogEntity update(final long id, final UpdateWorklogDto request) {
+        final WorklogEntity storedWorklog = repository.findById(id).orElseThrow(RuntimeException::new);
+        final LocalTime startTime = LocalTime.parse(request.startTime());
+        final boolean changed = !storedWorklog.getStartTime().equals(startTime)
+                || storedWorklog.getDurationInMinutes() != request.durationInMinutes()
+                || !java.util.Objects.equals(storedWorklog.getSummary(), request.summary());
+
+        storedWorklog.setStartTime(startTime);
+        storedWorklog.setDurationInMinutes(request.durationInMinutes());
+        storedWorklog.setSummary(request.summary());
+        if (changed && storedWorklog.isSynced()) {
+            storedWorklog.setModifiedAfterSync(true);
+        }
+
+        repository.save(storedWorklog);
+        log.info("Worklog with id={} was successfully updated", id);
         return storedWorklog;
     }
 
@@ -59,6 +81,7 @@ public class WorklogsServiceImpl implements WorklogsService {
 
         storedWorklog.setSynced(true);
         storedWorklog.setJiraId(jiraWorklogId);
+        storedWorklog.setModifiedAfterSync(false);
 
         repository.save(storedWorklog);
         log.info("Worklog with id={} was successfully synced ({})", id, jiraWorklogId);

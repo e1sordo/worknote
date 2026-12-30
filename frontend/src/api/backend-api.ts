@@ -59,6 +59,7 @@ export interface Worklog {
     task: Task;
     jiraId: number;
     synced: boolean;
+    modifiedAfterSync: boolean;
 }
 
 export interface TimeDistributionOverviewDto {
@@ -160,6 +161,9 @@ export default {
             summary: summary,
             taskLabel: task
         });
+    },
+    updateWorklog(id: number, startTime: string, durationInMinutes: number, summary: string): Promise<AxiosResponse<Worklog>> {
+        return axiosApi.patch(`/worklogs/${id}`, { startTime, durationInMinutes, summary });
     },
     updateWorklogSync(id: number, jiraWorklogId: number): Promise<AxiosResponse<Worklog>> {
         return axiosApi.put(`/worklogs/${id}`, { jiraWorklogId });

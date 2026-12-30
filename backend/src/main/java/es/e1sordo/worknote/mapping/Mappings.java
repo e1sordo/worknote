@@ -84,7 +84,8 @@ public final class Mappings {
                 entity.getSummary(),
                 mapToDto(entity.getTask()),
                 entity.getJiraId(),
-                entity.isSynced());
+                entity.isSynced(),
+                entity.isModifiedAfterSync());
     }
 
     public static VacationDto mapToDto(VacationEntity entity) {
